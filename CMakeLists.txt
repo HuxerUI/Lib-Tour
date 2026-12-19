@@ -17,6 +17,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
 huxerui_add_library(huxerui_tour
         SOURCES
             src/tour.cpp
+            src/overlay.cpp
         PUBLIC_INCLUDES
             "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
             "$<INSTALL_INTERFACE:include>"
@@ -28,3 +29,9 @@ if (HUXERUI_LIBRARY_GRAPH_ONLY)
 endif ()
 
 target_compile_features(huxerui_tour PUBLIC cxx_std_20)
+
+option(HUXERUI_TOUR_BUILD_TESTS "Build Lib-Tour windowless tests" OFF)
+if (HUXERUI_TOUR_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif ()

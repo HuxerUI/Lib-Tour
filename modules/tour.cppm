@@ -14,4 +14,13 @@ export module huxerui.tour;
 export import huxerui;
 
 export namespace huxerui::tour {
+    using huxerui::tour::Install;
+    using huxerui::tour::TourContext;
+    using huxerui::tour::TourHandle;
+    using huxerui::tour::TourMode;
+    using huxerui::tour::TourResult;
+    using huxerui::tour::TourStep;
+    using huxerui::tour::TourStyle;
+    using huxerui::tour::TourTarget;
+    using huxerui::tour::UseTour;
 }
