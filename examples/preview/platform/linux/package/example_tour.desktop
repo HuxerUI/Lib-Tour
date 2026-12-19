@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HuxerUI Tour Preview
+Exec=example_tour
+Icon=example_tour
+Categories=Utility;
+Terminal=false
