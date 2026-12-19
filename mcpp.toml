@@ -1,0 +1,27 @@
+[package]
+namespace   = "huxerui"
+name        = "tour"
+version     = "0.1.0"
+standard    = "c++23"
+description = "Interactive product tours, feature discovery, and spotlight guides for HuxerUI applications."
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-Tour"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::Tour"
+name      = "tour"
+id        = "org.huxerui.lib.tour"
+namespace = "huxerui::tour"
+
+[dependencies]
+huxerui.huxerui = "0.8.0"
+
+[targets.huxerui_tour]
+kind = "lib"
+
+[lib]
+path = "modules/tour.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]
