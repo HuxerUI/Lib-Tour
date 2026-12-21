@@ -73,6 +73,36 @@ View App() {
   }.With(Padding(24), Spacing(12));
 }
 
+template <typename ThemeView>
+void TestCardActions() {
+  Screen model;
+  screen = &model;
+  const Application app([]() -> View { return ThemeView{App()}; },
+                        {.show_debug_overlay = false, .window_hooks = {tour::Install}});
+  UiTest ui(app);
+  std::optional<TourResult> result;
+  model.start = [&] {
+    model.tour->Start({{.title = "First"}, {.title = "Second"}},
+                      [&](TourResult value) { result = value; });
+  };
+  ui.Find(UiSelector::Key("start")).Tap();
+  ui.PumpAndSettle();
+  const auto skip = ui.Find(UiSelector::Key("skip"));
+  const auto bounds = skip.One().bounds;
+  const auto idle = ui.CaptureSnapshot();
+  ui.SendPointer({.position = {bounds.x + bounds.width / 2, bounds.y + bounds.height / 2}});
+  ui.PumpAndSettle();
+  Check(ui.CaptureSnapshot() != idle, "Skip did not show hover feedback");
+
+  ui.Find(UiSelector::Text("Next")).Tap();
+  ui.PumpAndSettle();
+  ui.Find(UiSelector::Key("previous")).Tap();
+  ui.PumpAndSettle();
+  Check(ui.Find(UiSelector::Text("First")).Exists(), "Previous did not restore the first card");
+  skip.Tap();
+  Check(result == TourResult::Skipped && !model.tour->IsRunning(), "Skip did not end the tour");
+}
+
 void TestInputAndGeometry() {
   Screen model;
   screen = &model;
@@ -155,7 +185,7 @@ View Pages() {
   model.tour = UseTour();
   model.page = UseState(std::size_t{0});
   model.scroll = UseScrollController();
-  return FlatDarkTheme {
+  return HuxerDarkTheme {
     IndexedPages({
       Button("Open").With(TourTarget{"open"}),
       VirtualList(120, [](std::size_t index) -> View {
@@ -351,6 +381,10 @@ void TestVisitLifetime() {
 
 int main() {
   try {
+    TestCardActions<HuxerTheme>();
+    TestCardActions<HuxerDarkTheme>();
+    TestCardActions<MaterialTheme>();
+    TestCardActions<MaterialDarkTheme>();
     TestInputAndGeometry();
     TestFocusAndValidation();
     TestPagesAndScrolling();

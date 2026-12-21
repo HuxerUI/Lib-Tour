@@ -2,7 +2,9 @@
 
 Interactive product tours, feature discovery, and spotlight guides for HuxerUI applications.
 
-Lib-Tour uses the public HuxerUI 0.8.0 SDK and has no other library dependencies. A window owns one tour at a time. The application decides when to show it and which results to save.
+Lib-Tour requires the HuxerUI 0.8.0 surface style API (`ButtonStyle::normal` and `ButtonStyle::disabled`) and has no other library dependencies.
+Both Huxer and Material themes support light and dark tours.
+A window owns one tour at a time. The application decides when to show it and which results to save.
 
 ## Integration
 
@@ -11,14 +13,13 @@ choose **one** of the following calls and replace `my_app` with your target name
 
 ### Git commit
 
-Pin a revision with its full 40-character SHA. This example uses the
-[commit that introduced the tour API](https://github.com/HuxerUI/Lib-Tour/commit/67dab515e2e64ecf940d0ae488f27b19f0eef093).
+Set `LIB_TOUR_COMMIT` to the full 40-character SHA of a Lib-Tour revision compatible with your HuxerUI checkout.
 
 ```cmake
 huxerui_use_library(my_app
     TARGET HuxerUI::Tour
     URL "https://github.com/HuxerUI/Lib-Tour.git"
-    COMMIT "67dab515e2e64ecf940d0ae488f27b19f0eef093"
+    COMMIT "${LIB_TOUR_COMMIT}"
 )
 ```
 
@@ -111,7 +112,8 @@ huxerui build windows --build-system cmake
 huxerui build windows --build-system mcpp
 ```
 
-To run the windowless tests, use a C++ development shell with `HUXERUI_HOME` set to an SDK that includes `HuxerUI::testing`.
+Set `HUXERUI_HOME` to a HuxerUI source checkout or an installed SDK that includes `HuxerUI::testing`.
+Source builds enable the framework's testing library automatically when you request the windowless tests.
 
 ```sh
 cmake -S . -B build -DHUXERUI_TOUR_BUILD_TESTS=ON

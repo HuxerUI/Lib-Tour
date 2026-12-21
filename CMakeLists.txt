@@ -12,6 +12,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(HUXERUI_TOUR_BUILD_TESTS "Build Lib-Tour windowless tests" OFF)
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
 
 huxerui_add_library(huxerui_tour
@@ -30,7 +31,6 @@ endif ()
 
 target_compile_features(huxerui_tour PUBLIC cxx_std_20)
 
-option(HUXERUI_TOUR_BUILD_TESTS "Build Lib-Tour windowless tests" OFF)
 if (HUXERUI_TOUR_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
