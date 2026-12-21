@@ -231,8 +231,11 @@ View StandardCard(const std::shared_ptr<Visit>& visit) {
   const bool last = context.Index() + 1 == context.Count();
 
   auto secondary = UseEnvironment<ButtonStyle>();
-  secondary.background = Color::Transparent();
-  secondary.label_style.foreground = colors.primary;
+  secondary.normal.background = Color::Transparent();
+  secondary.normal.foreground = colors.primary;
+  secondary.normal.shadow.reset();
+  secondary.disabled.background = Color::Transparent();
+  secondary.indication = theme.interactions.indication;
   secondary.padding = EdgeInsets::Symmetric(spacing.small, spacing.small);
 
   return ScrollView(
