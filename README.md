@@ -4,6 +4,12 @@ Interactive product tours, feature discovery, and spotlight guides for HuxerUI a
 
 Lib-Tour uses the public HuxerUI 0.8.0 SDK and has no other library dependencies. A window owns one tour at a time. The application decides when to show it and which results to save.
 
+## Showcase
+
+![A four-step tour highlights the album artwork, playback controls, and queue selector in a music player](docs/showcase/player-walkthrough.webp)
+
+Open **Player walkthrough** in [Tour Studio](examples/preview) and select **Start tour**. The welcome card opens in the center. Each subsequent step moves the spotlight to a control and positions the guide beside it.
+
 ## Integration
 
 Use CMake 3.20 or later with `find_package(HuxerUI CONFIG REQUIRED)`. After creating your application target,
