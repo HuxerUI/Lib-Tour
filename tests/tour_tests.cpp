@@ -155,7 +155,7 @@ View Pages() {
   model.tour = UseTour();
   model.page = UseState(std::size_t{0});
   model.scroll = UseScrollController();
-  return FlatDarkTheme {
+  return HuxerDarkTheme {
     IndexedPages({
       Button("Open").With(TourTarget{"open"}),
       VirtualList(120, [](std::size_t index) -> View {

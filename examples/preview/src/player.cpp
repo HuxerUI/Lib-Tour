@@ -92,10 +92,10 @@ View Timeline(Player player) {
 View Controls(Player player) {
   const auto tour = UseTour();
   auto icons = UseEnvironment<IconButtonStyle>();
-  icons.foreground = Color::White();
+  icons.normal.foreground = Color::White();
   icons.icon_size = 22.0F;
   auto play = icons;
-  play.foreground = Color::Rgb(38, 29, 80);
+  play.normal.foreground = Color::Rgb(38, 29, 80);
   play.minimum_interactive_size = 44.0F;
   return ProvideEnvironment(
       icons,
@@ -125,7 +125,7 @@ View FavoriteButton(Player player) {
   const std::size_t index = player.track;
   const bool saved = player.favorites->at(index);
   auto style = UseEnvironment<IconButtonStyle>();
-  style.foreground = saved ? Color::Rgb(255, 139, 168) : Color::White();
+  style.normal.foreground = saved ? Color::Rgb(255, 139, 168) : Color::White();
   style.icon_size = 22.0F;
 
   return ProvideEnvironment(

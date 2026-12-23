@@ -11,7 +11,7 @@ using namespace huxerui;
 using namespace huxerui::tour;
 
 ThemeSpec StudioTheme(bool dark) {
-  auto theme = dark ? FlatDarkThemeSpec() : FlatLightThemeSpec();
+  auto theme = dark ? HuxerDarkThemeSpec() : HuxerLightThemeSpec();
   auto& colors = theme.colors;
   colors.primary = dark ? Color::Rgb(179, 165, 255) : Color::Rgb(95, 68, 221);
   colors.on_primary = dark ? Color::Rgb(31, 19, 85) : Color::White();
@@ -222,7 +222,7 @@ View Studio(State<std::optional<bool>> appearance) {
 View App() {
   const auto appearance = UseState(std::optional<bool>{});
   const bool dark = appearance->value_or(UseSystemThemeBrightness() == ThemeBrightness::Dark);
-  return FlatTheme(StudioTheme(dark), Studio(appearance));
+  return HuxerTheme(StudioTheme(dark), Studio(appearance));
 }
 
 const Application application{
