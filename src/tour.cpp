@@ -38,7 +38,9 @@ void Validate(const TourStep& step) {
   if (!Nonnegative(style.padding) || !Nonnegative(style.gap) || !Nonnegative(style.corner_radius) ||
       !Nonnegative(style.max_width) || style.max_width == 0.0F ||
       (style.scrim && !ValidColor(*style.scrim)) ||
-      (style.border && (!Nonnegative(style.border->width) || !ValidColor(style.border->color)))) {
+      (style.border && (!Nonnegative(style.border->widths.top) || !Nonnegative(style.border->widths.right) ||
+                        !Nonnegative(style.border->widths.bottom) || !Nonnegative(style.border->widths.left) ||
+                        !ValidColor(style.border->color)))) {
     throw std::invalid_argument("HuxerUI Tour: invalid spotlight or card style");
   }
 }

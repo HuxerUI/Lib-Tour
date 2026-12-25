@@ -205,10 +205,10 @@ public:
         paint.FillPath(std::move(mask), scrim, PathFillRule::EvenOdd);
       }
     }
-    if (!hole.IsEmpty() && spec_.border.width > 0.0F) {
+    if (!hole.IsEmpty() && spec_.border.MaxWidth() > 0.0F) {
       auto color = spec_.border.color;
       color.alpha *= progress_.Value();
-      paint.DrawBorder(hole, color, StrokeStyle{.width = spec_.border.width}, corners);
+      paint.DrawBorder(hole, color, StrokeStyle{.width = spec_.border.MaxWidth()}, corners);
     }
   }
 
