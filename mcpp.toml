@@ -14,7 +14,7 @@ id        = "org.huxerui.lib.tour"
 namespace = "huxerui::tour"
 
 [dependencies]
-huxerui.huxerui = "0.9.6"
+huxerui.huxerui = "0.9.7"
 
 [targets.huxerui_tour]
 kind = "lib"
